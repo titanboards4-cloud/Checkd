@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>checkd update countdown</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 40px; padding: 24px;
+    background: #000; color: #fff; text-align: center;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+  }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  h1 { font-size: clamp(48px, 12vw, 104px); letter-spacing: -2px; }
+  p { font-size: clamp(18px, 4vw, 26px); }
+  #timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: min(100%, 640px); }
+  .box { background: #fff; color: #000; border-radius: 10px; padding: 18px 4px; }
+  .num { display: block; font-size: clamp(32px, 9vw, 72px); font-weight: bold; font-variant-numeric: tabular-nums; }
+  .word { font-size: clamp(12px, 3vw, 18px); }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <h1>checkd</h1>
+  </div>
+
+  <p id="message">Huge New Year’s update in</p>
+
+  <div id="timer">
+    <div class="box"><span class="num" id="d">0</span><span class="word">days</span></div>
+    <div class="box"><span class="num" id="h">00</span><span class="word">hours</span></div>
+    <div class="box"><span class="num" id="m">00</span><span class="word">minutes</span></div>
+    <div class="box"><span class="num" id="s">00</span><span class="word">seconds</span></div>
+  </div>
+
+  <p>Please come back soon!</p>
+
+<script>
+  // January 1, 2027 at midnight (month 0 = January), in the viewer's own time zone
+  const target = new Date(2027, 0, 1, 0, 0, 0);
+  const show = (id, value) => document.getElementById(id).textContent = value;
+  const two = n => String(n).padStart(2, "0");
+
+  function tick() {
+    const left = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+    show("d", Math.floor(left / 86400));
+    show("h", two(Math.floor(left / 3600) % 24));
+    show("m", two(Math.floor(left / 60) % 60));
+    show("s", two(left % 60));
+    if (left === 0) show("message", "The update is here. Happy New Year!");
+  }
+  tick();
+  setInterval(tick, 250);
+</script>
+</body>
+</html>
